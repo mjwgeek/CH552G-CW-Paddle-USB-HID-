@@ -138,3 +138,17 @@ On **hold mode**, Windows auto-repeat may create repeated characters after a key
 This project incorporates six sources based on the `HidKeyboard` example of **[Deqing Sun's CH55xDuino](https://github.com/DeqingSun/ch55xduino)**. The upstream repository indicates **LGPL-2.1**; the copy of that license is in [`LICENSES/LGPL-2.1.txt`](LICENSES/LGPL-2.1.txt). These six files retain that upstream license, with modifications noted in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The new paddle sketches, docs, and preparation scripts are MIT-licensed (see [`LICENSE`](LICENSE)). Original CH55xDuino example sketch comments designate that example public domain.
 
 This is an independent hobby project and is not affiliated with WCH or the CH55xDuino maintainer. **Flash at your own risk**; back up factory firmware first if it matters, since programming replaces it.
+
+## Support development
+
+If you find this project useful and would like to support my continued amateur radio software and firmware development, voluntary contributions are appreciated. Support is entirely optional.
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/mjwgeek)
+
+## Other amateur radio projects
+
+- [PocketCHIRP](https://pocketchirp.com) — Android amateur radio programming software.
+- [DVMEGA-Multimode](https://github.com/mjwgeek/DVMEGA-Multimode) — Six-mode firmware for the original UHF DVMEGA GPIO hotspot.
+- [My other GitHub projects](https://github.com/mjwgeek).
+
+73 de WG5EEK
