@@ -10,6 +10,38 @@ Custom firmware for a **CH552G-based USB-C / 3.5 mm TRS CW paddle adapter**. It 
 
 **Switch sense:** passive paddle shorts tip or ring to sleeve; internal pull-ups hold the inputs HIGH when released, LOW when pressed. These pin mappings were measured on **one particular adapter**. Check continuity before flashing a different CH552 board.
 
+## What to buy: USB-C CW key trainer adapter
+
+**Search for:** `Type-C USB CW Key Trainer Adapter Telegraph CW Keyboard Morse Code Training`. Equivalent listings often say **CW Key Trainer Adapter**, **MorseLink**, **VBand**, **CW keyboard trainer** or **USB-C Morse paddle adapter**. This describes the **small USB-C interface board**, not the paddle itself.
+
+An example product search: [AliExpress search for the adapter](https://www.aliexpress.com/w/wholesale-type-c-usb-cw-key-trainer-adapter.html). Listings and sellers change; compare the actual PCB and connectors against this checklist before ordering.
+
+| Look for | Why it matters |
+|---|---|
+| **CH552G / CH552-based USB adapter** (confirm with seller or PCB photo) | This firmware targets the CH552, not arbitrary USB keyers or CH340 serial dongles. |
+| **USB-C connection** to computer/phone | Supplies power and USB data. A host may need a USB-A adapter or USB-C OTG support. |
+| **3.5 mm stereo/TRS paddle socket** | Accepts a passive dual-lever/iambic paddle: separate dit, dah and common contacts. |
+| **Accessible white BOOT/program button** like the tested board | Needed to enter USB firmware flashing mode using the documented procedure. |
+| **PCB/pin layout matching the tested board** | Tested contact-to-CH552 wiring is tip=P1.5, ring=P1.6, sleeve=GND. Similar-looking boards may differ. |
+
+**Buy separately if you do not already have one:** a **passive dual-lever Morse paddle** with a **3.5 mm TRS plug** (or an appropriate TRS cable/adapter). A single-lever straight key or a mono/TS plug does not provide independent dit and dah contacts for this firmware. You do **not** need a standalone oscillator/keyer, transceiver or USB-to-serial adapter.
+
+**Avoid confusing this with:** an ordinary USB-C/3.5 mm *audio* dongle, a CW key with a built-in sounder, a 3.5 mm *TRRS* phone-headset adapter, or a different USB-MIDI/serial CW device. The item title alone does not prove its CH552 chip or PCB wiring matches. If the listing is unclear, request a clear photo of both sides of the board before buying.
+
+**Important:** most adapters are sold with their original vendor firmware. **Installing the HEX from this repo changes the device into a USB HID keyboard**; the stock adapter is not guaranteed to produce the `z`/`x` events described here. Back up the factory firmware first if retaining it matters.
+
+## Using with the Morse Code Keyer and Training app
+
+This project is designed to let a physical paddle act as **two ordinary keyboard inputs** for Morse code keyer/training software, including the **Morse Code Keyer and Training app** *when its keyboard/paddle input settings accept these keys*. It is **not** a serial port, a MIDI controller, a sound card or a complete standalone electronic keyer.
+
+1. Obtain the **matching CH552G USB-C + 3.5 mm TRS adapter** and a passive dual-lever paddle using the checklist above.
+2. Flash the **hold-mode** firmware from the [ready-made HEX release](https://github.com/mjwgeek/CH552G-CW-Paddle-USB-HID-/releases/tag/Release) according to [the flashing guide](docs/FLASHING_WCHISPTOOL.md). Hold mode preserves how long each paddle is held; it is preferable for apps that generate their own sidetone and iambic timing.
+3. Reconnect normally (**without BOOT**), connect the paddle, and check in a text field that tip/dit produces **`z`** and ring/dah produces **`x`**. This verifies the adapter before troubleshooting the app.
+4. In **Morse Code Keyer and Training**, select its **keyboard/external-paddle input** if offered. Map **dit to `z`** and **dah to `x`**, or reverse the assignments if your paddle orientation is opposite. Put the app in the appropriate paddle/iambic keyer mode when available.
+5. Give the app keyboard focus and try single dit, dah, and held paddle presses. The app—not this USB device—must generate Morse timing/sidetone and handle key release. If its input controls cannot be remapped to `z`/`x`, additional app support or different firmware key mappings would be needed.
+
+**Compatibility scope:** hardware **HID keyboard output is verified** for the tested adapter; **end-to-end operation in a particular version of the Morse Code Keyer and Training app has not been independently verified here**. The steps above describe the intended integration, not a claim of a completed application test. Some browsers and mobile devices require a physical-keyboard-capable input field, USB OTG/host support or keyboard focus. Windows may show repeated text characters when a paddle is held even though the firmware maintains a single key-down state. The app should ignore repeated keydown events and process keyup to preserve timing.
+
 ## Quick start: flash the ready-made HEX (recommended)
 
 **No Arduino IDE or compiler needed.** Download the precompiled **[Morse_Code.ino.hex](https://github.com/mjwgeek/CH552G-CW-Paddle-USB-HID-/releases/download/Release/Morse_Code.ino.hex)** from the published **[Version 1.0 GitHub Release](https://github.com/mjwgeek/CH552G-CW-Paddle-USB-HID-/releases/tag/Release)**. The file is a release asset, **not** a file under the repository's `firmware/` source folders.
