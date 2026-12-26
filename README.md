@@ -14,7 +14,16 @@ Custom firmware for a **CH552G-based USB-C / 3.5 mm TRS CW paddle adapter**. It 
 
 **Search for:** `Type-C USB CW Key Trainer Adapter Telegraph CW Keyboard Morse Code Training`. Equivalent listings often say **CW Key Trainer Adapter**, **MorseLink**, **VBand**, **CW keyboard trainer** or **USB-C Morse paddle adapter**. This describes the **small USB-C interface board**, not the paddle itself.
 
-An example product search: [AliExpress search for the adapter](https://www.aliexpress.com/w/wholesale-type-c-usb-cw-key-trainer-adapter.html). Listings and sellers change; compare the actual PCB and connectors against this checklist before ordering.
+### Where to buy
+
+- **[AliExpress — Type-C USB CW Key Trainer Adapter (example listing)](https://www.aliexpress.us/item/3256811517082726.html)** — select the USB-C (Type-C) version.
+- [AliExpress — search for other CW trainer adapter listings](https://www.aliexpress.com/w/wholesale-type-c-usb-cw-key-trainer-adapter.html) if the original listing is unavailable.
+
+<img src="docs/cw-key-trainer-adapter.webp" alt="CW trainer adapters: black USB-A board above and green USB-C board below" width="450">
+
+*Product reference photo: the green USB-C board at the bottom is the style used for this project. The black USB-A variant above is shown for comparison only; it has not been validated with this firmware.*
+
+Listings and sellers change. Confirm the chip, programming button and wiring before ordering or flashing; appearance alone does not establish compatibility.
 
 | Look for | Why it matters |
 |---|---|
@@ -31,6 +40,8 @@ An example product search: [AliExpress search for the adapter](https://www.aliex
 **Important:** most adapters are sold with their original vendor firmware. **Installing the HEX from this repo changes the device into a USB HID keyboard**; the stock adapter is not guaranteed to produce the `z`/`x` events described here. Back up the factory firmware first if retaining it matters.
 
 ## Using with the Morse Code Keyer and Training app
+
+**[Get Morse Code Keyer and Training on Google Play](https://play.google.com/store/apps/details?id=com.mjwgeek.morsecodetrainer)** — the Android app by WG5EEK.
 
 This project is designed to let a physical paddle act as **two ordinary keyboard inputs** for Morse code keyer/training software, including the **Morse Code Keyer and Training app** *when its keyboard/paddle input settings accept these keys*. It is **not** a serial port, a MIDI controller, a sound card or a complete standalone electronic keyer.
 
